@@ -60,7 +60,10 @@ Copy `.env.example` for reference. Never commit a real `.env` file.
 
 ## Docker
 
-*(added in Step 5)*
+```bash
+docker build --platform linux/amd64 -t shawalkhan09/taskmanager:1.0.0 .
+docker run -d -p 8080:3000 shawalkhan09/taskmanager:1.0.0
+```
 
 ## CI/CD
 
