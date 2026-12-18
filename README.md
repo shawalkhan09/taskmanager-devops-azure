@@ -67,13 +67,27 @@ docker run -d -p 8080:3000 shawalkhan09/taskmanager:1.0.0
 
 ## CI/CD
 
-*(added in Steps 6 to 8)*
+Both pipelines deploy the same Docker image to the same Azure web app (`taskmanager-tayyaba0621`). The last pipeline to finish decides which version is live.
+
+| Pipeline | Trigger | Stages |
+|---|---|---|
+| Jenkins (`Jenkinsfile`) | Polls GitHub every 2 minutes | checkout, install, build (lint), test, Docker build, publish to Docker Hub, deploy to Azure, verify |
+| GitHub Actions (`.github/workflows/`) | Push to `main` | test, build and push image, deploy to Azure (OIDC login), verify |
+
+- `ci.yml` runs lint, tests and a Docker build on every pull request.
+- `deploy.yml` deploys on every push to `main`.
+- `rollback.yml` redeploys any earlier image tag by hand.
+- Image tags: `sha-<commit>` from GitHub Actions, `jenkins-<build>-<commit>` from Jenkins, plus `latest` and `1.0.0`.
+- Live app: https://taskmanager-tayyaba0621.azurewebsites.net
+- Docker Hub: https://hub.docker.com/r/shawalkhan09/taskmanager
+- Secrets live only in GitHub Secrets and Jenkins Credentials. None are in this repository.
 
 ## Team
 
-| Member | Role |
-|---|---|
-| (add name) | (add role) |
+| Member | GitHub | Contribution |
+|---|---|---|
+| Shawal Khan | shawalkhan09 | Application and tests, repository and Git workflow, Azure App Service, GitHub Actions with OIDC, rollback workflow, release 1.1, technical report and diagrams |
+| Tayyaba Dua Afzal | tayyabada | Dockerfile and Docker Hub, Azure App Service, Jenkins setup and Jenkinsfile, scenarios A to D, monitoring |
 
 ## Security
 
