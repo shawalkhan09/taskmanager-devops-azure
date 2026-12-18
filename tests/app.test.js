@@ -71,3 +71,12 @@ describe("Dashboard module", () => {
     expect(res.body).toEqual({ users: 2, tasks: 2, done: 1, pending: 1 });
   });
 });
+
+describe("Release 1.1", () => {
+  test("GET /api/info returns release info", async () => {
+    const res = await request(app).get("/api/info");
+    expect(res.status).toBe(200);
+    expect(res.body.name).toBe("taskmanager");
+    expect(res.body.release).toBe("1.1");
+  });
+});

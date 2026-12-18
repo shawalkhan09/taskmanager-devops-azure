@@ -12,6 +12,7 @@ const ENV = process.env.APP_ENV || "development";
 // ---- System ----
 app.get("/health", (req, res) => res.json({ status: "ok" }));
 app.get("/api/version", (req, res) => res.json({ version: VERSION, environment: ENV }));
+app.get("/api/info", (req, res) => res.json({ name: "taskmanager", version: VERSION, environment: ENV, release: "1.1" }));
 
 // ---- Dashboard module ----
 app.get("/api/stats", (req, res) => res.json(store.stats()));
