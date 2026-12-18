@@ -13,8 +13,8 @@ function reset() {
 
 function seed() {
   reset();
-  addUser({ name: "Ali", email: "ali@example.com" });
-  addUser({ name: "Sara", email: "sara@example.com" });
+  addUser({ name: "Shawal", email: "shawal@example.com" });
+  addUser({ name: "Tayyaba", email: "tayyaba@example.com" });
   addTask({ title: "Set up GitHub repo", assigneeId: 1 });
   addTask({ title: "Write Dockerfile", assigneeId: 2 });
 }
